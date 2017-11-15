@@ -1,7 +1,9 @@
 This article is a stub by a non-expert which I hope people who actually know diddly squat will expand & correct. Use at your own risk - it probably won't blow up your computer, burn the house down or get you accused of being a Russian hacker, but, hey, you never know.  It's better than nothing, or at least I hope it is, and gets the wiki ball rolling.
 
-=============================================================
+===========================================================
+
          -- Nomenclature & Background --
+
        [skip this part if you know it all]
        
 A "port" in this context is not a physical thing - basically it is just an arbitrary, convenient numeral used to label unsolicited information coming in from the net, so that the local system can manage the local distribution of that information in different ways depending on what that number is and what local settings are. Information labeled in this way with the numeral 1089 for example is said to be "sent to port 1089". There are 2 places where the port number affects how the system deals with the information:  
@@ -9,8 +11,11 @@ A "port" in this context is not a physical thing - basically it is just an arbit
 1- Routers usually default to discarding all unsolicited incoming information. They can be set to send information sent to specific ports to specific computers among those they serve. It's like the router is a door guard (aka "porter", fancy that) at a very secure office building. The building corresponds to the group of computers the router serves. Each office corresponds to a particular computer in the group. The guard's general policy is to send away anyone without an explicit invitation. But he can be given additional instructions like "Anyone who shows up with any of the passwords on this list I'm giving you [corresponding to a set of port numbers] should be sent along to the offices of Amalgamated Widgets on the 3rd floor [corresponding to a particular computer]. Setting a router to do this is called by such expressions as "opening a port", "enabling port forwarding", or "setting up port forwarding". "Forwarding" as in "forwarding mail" because it will forward the info to a specified computer (or computers) rather than discard it.
 
 2. Once the information gets to the particular computer the port number determines which running programs will take note of it. Those programs are said to be "listening on port N", N being whatever the port number is.
+
 =============================================================
+
          -- General Procedures & Points --
+
 So the general goal is to tell the router to send any information that comes in on port 1089 to your particular computer (which might or might not be the only one the router serves). First, it helps to know what kind of router it is. Might be easiest to look at it & read all the labels. While you're looking, the model name or number could prove helpful.
 In linuxes, you could also enter this in a terminal:
 
@@ -25,8 +30,11 @@ ifconfig|grep 'inet addr:19'|cut -d':' -f2|cut -d' ' -f1
 UPnP: Don't worry about this unless the preceding fails. It is an alternate mechanism & hopefully somebody will fill in more detail here eventually.
 
 Don't forget to check your software firewall too. Might be easier to turn it off until you get this set up & working. Then get the firewall rule right. For people who use ufw, if you have trouble getting it to cooperate, try the gui front end "gufw". 
-=============================================================
+
+===========================================================
+
        -- notes on specific router brands --
+
  Belkin:
 I found my router here: http://192.168.2.1/
 & that linked to the configuration page here:
